@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 AHIV22 Lemma 4.4 sharpness: e = dist/3 equality fails, six close points on an RS[6,4] affine line, direction not close",
+  "claim": "Over pinned ArkLib@08dd9464 ProximityToRS.e_le_dist_over_3 and dir_close_of_many_close_pts (AHIV22 Lemma 4.4: under the strict hypothesis (e : NNReal) < Code.dist (RScodeSet alpha deg) / 3, either every point of the affine line u + r * v is e-close to the Reed-Solomon code or at most dist points are, and more than dist close scalars force the direction v e-close), the strict threshold is sharp. For every finite field F and every domain alpha : Fin 6 -> F whose five-point omit-sums sum_{i != t} alpha i are all nonzero, at deg = 4 and e = 1: Code.dist (ReedSolomon.code alpha 4) = 3 and (1 : NNReal) = 3 / 3, so e equals dist / 3 exactly and the strict hypothesis fails only by equality; yet there exist u v : Fin 6 -> F (u_i = (alpha i)^4, v_i = (alpha i)^5) with ProximityToRS.numberOfClosePts u v 4 alpha 1 > 3 = dist (six distinct close scalars r_t = -(omit-sum_t)^-1, one per omitted coordinate, with explicit degree-<4 codewords), while not every point of Affine.affineLineAtOrigin u v is 1-close to the code (u itself is not) and Code.distFromCode v (code alpha 4) > 1. Both conclusions of the pinned lemma fail at equality, so the constant 1/3 threshold cannot be relaxed to e <= dist / 3 as stated.",
+  "novelty": "Pinned ArkLib proves AHIV22 Lemma 4.4 only under the strict inequality e < dist / 3 and never asks whether strictness is necessary. This adds the exact boundary at the first equality point deg = 4, n = 6, e = 1, dist = 3 over every finite field and every domain with nonzero omit-sums (a generic condition, e.g. points 0,1,2,3,4,6 in any characteristic not dividing an omit-sum): six close points, more than dist, with neither the all-points-close alternative nor direction closeness. Dedup: 897 credited/merged research slugs scanned (no AHIV22/Ligero slug), bricks index 1136 entries (no ahiv/numberOfClosePts/dist_over_3), GitHub PR search e_le_dist_over_3, dir_close_of_many_close_pts, numberOfClosePts, ProximityToRS zero hits; AHIV22 two PRs, nearest #3192 distinguished in prior_art.",
+  "prior_art": [
+    {
+      "reference": "ArkLib ProximityToRS.e_le_dist_over_3 / dir_close_of_many_close_pts (pinned 08dd9464, ProximityGap/AHIV22.lean)",
+      "relationship": "The pinned Lemma 4.4 itself: dichotomy and direction closeness under strict e < dist / 3. This proves strictness cannot be relaxed to equality, with all other hypotheses (finite field, domain, deg, e, v != 0 implicit in six distinct close points) satisfied at deg = 4, e = 1, dist = 3."
+    },
+    {
+      "reference": "pq-theory closed PR #3192 AHIV22 affine-line proximity exact frontier (e+2 close scalars force the line, at most e+1 close points under e < dist/3)",
+      "relationship": "Improves the close-point bound inside the strict regime; not credited (no research slug) and does not address equality. The present example has 6 close points at e = 1, so that e+1 bound also fails exactly at e = dist / 3, confirming the strict regime is where both bounds live."
+    },
+    {
+      "reference": "pq-theory credited lemma46-mca-equals-ca-generator-frontier",
+      "relationship": "MCA = CA below unique decoding (2 delta n < d) for generators with at least two outputs. Different threshold (half distance, unique decoding) and different errors; no AHIV22 line close-point count and no dist/3 equality case."
+    },
+    {
+      "reference": "pq-theory credited t5-polishchuk-spielman-sharp-equality (#3617)",
+      "relationship": "Sharpness of the Polishchuk-Spielman strict degree-grid inequality b_x/n_x + b_y/n_y < 1. Same sharpness shape, different pinned lemma, threshold and construction; this is the AHIV22 proximity-gap line threshold."
+    },
+    {
+      "reference": "pq-theory credited t5-interleaved-rs exact frontier (#3419) and t5-rs-unique-decoding-radius-exact-frontier (#2427)",
+      "relationship": "Interleaved Reed-Solomon agreement frontier and unique-decoding radius formula. Neither treats affine-line close points at the dist/3 proximity threshold."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity gaps: AHIV22 Lemma 4.4 affine-line dist/3 threshold sharpness at equality",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Prior-art search 2026-12-26: credited slug ledger (897 research submissions on research branch), bricks.json (1136 entries, generated 2026-12-11), GitHub PR search by e_le_dist_over_3, dir_close_of_many_close_pts, numberOfClosePts, AHIV22, ProximityToRS; nearest distinguished in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-ahiv22-line-third-sharp-equality.json",
+    "reproduce": "Bundle imports ArkLib ProximityGap AHIV22 (pinned ArkLib@08dd9464) and Mathlib.Tactic; theorem Contribution.result. Mirror-verified Lean 4.36.0 lean --trust=0, every declaration under maxHeartbeats 20000, against pinned Mathlib fc4f59e5 oleans; triviality probe 0/4 parts closable."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8904c297421c32d38B3035061a5aC55d69a866ca",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Target selection with strict merit screening and triple dedup over credited slugs, bricks and GitHub PR search, verbatim pinned-source audit of the AHIV22 Lemma 4.4 statement and its numberOfClosePts/code/dist declarations, equality-case counterexample construction (consecutive monomial line x^4 + r x^5 over RS[6,4], omit-sum scalars), proof assembly, mirror verification against pinned Mathlib."
+  },
+  "limitations": "Sharpness at the single parameter point deg = 4, n = 6, e = 1, dist = 3, under the generic domain hypothesis that all five-point omit-sums are nonzero (needed for the six scalars r_t to exist; they are then automatically distinct since alpha is injective). It shows the strict threshold e < dist / 3 cannot be relaxed to equality in the pinned statement as quantified; it does not classify equality cases at other parameters, remove the omit-sum condition, or improve the lemma under extra hypotheses. u and v are existential in the statement, with explicit witnesses in the proof."
+}
