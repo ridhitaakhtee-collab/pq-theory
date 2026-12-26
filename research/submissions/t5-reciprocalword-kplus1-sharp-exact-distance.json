@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5 reciprocal word cap is sharp: k+1 agreement attained, extremals classified",
+  "claim": "Over a finite field F with k < |F|, for every a in F and every polynomial P of degree below k, Code.agree (ReedSolomon.reciprocalWord a) (fun x => P.eval x) is at most k+1 (the pinned agree_reciprocalWord_le cap), and this cap is attained: some a and degree-<k P agree on exactly k+1 points, via P = (1 - prod_{r in S}(1 - r^{-1} X))/X for k distinct nonzero roots S and a = P(0), so the separately prescribed pole coordinate cannot be dropped and the exact distance from reciprocal words to degree-<k polynomials is |F|-k-1 at the attaining pole value. Moreover every extremal pair with agreement exactly k+1 satisfies a = P.eval 0 and (X*P-1).roots.toFinset has card exactly k: extremals agree at the origin and use k distinct nonzero roots.",
+  "novelty": "Formula-level delta vs pinned agree_reciprocalWord_le (upper bound k+1 only, module doc stresses the pole value is separately prescribed): this proves the bound is best possible for every k<|F| (attainment with exact agreement set {0} union S), gives exact distance |F|-k-1, and classifies extremals (a=P(0), exactly k distinct roots of X*P-1). Nearest prior pq-theory #3753 (merged credited) used the reciprocal cap at quarter degree inside the binary trace line without attainment or extremal classification; open #3770 is the power-word farness half, a different frontier. Live dedup 2026-12-26: agree_reciprocalWord_le reciprocalWord sharp -> only open #3770; reciprocalWord exact distance -> closed #3753/#3309.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/ReciprocalWord.lean",
+      "relationship": "Pinned reciprocalWord and agree_reciprocalWord_le k+1 cap; sharpness, exact distance and extremal classification not stated upstream."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/Binary/TraceLine.lean",
+      "relationship": "Pinned trace line importing ReciprocalWord; pole values stated as part of construction, not removable conventions. This quantifies that at every k<|F|."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps: reciprocal word exact distance frontier",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/ReciprocalWord.lean",
+        "title": "ArkLib reciprocal words",
+        "authors": [
+          "Verified-zkEVM/ArkLib contributors"
+        ],
+        "relationship": "Pinned reciprocalWord definition and k+1 agreement cap proved sharp here.",
+        "priority_evidence": "Pinned ArkLib 08dd9464 source read 2026-12-26; no attainment/extremal statement upstream."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/Binary/TraceLine.lean",
+        "title": "ArkLib binary trace line",
+        "authors": [
+          "Verified-zkEVM/ArkLib contributors"
+        ],
+        "relationship": "Import carrier (merged pq-theory #3753 same import) and pole-value construction context.",
+        "priority_evidence": "Pinned source read 2026-12-26."
+      }
+    ],
+    "discovery_basis": "pq-theory empty-slot refill 2026-12-26 after #3753 credited; watchlist reciprocalword-kplus1-sharp (2026-12-25 attack, old score 66) rebuilt with extremal classification, live dedup re-run 2026-12-26."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-reciprocalword-kplus1-sharp-exact-distance.json",
+    "reproduce": "Bundle v2 imports [ArkLib.Data.CodingTheory.ReedSolomon.Binary.TraceLine], theorem Contribution.result. Assembled compile Lean 4.36.0 --trust=0 -DwarningAsError against ArkLib@08dd9464 closure; proof_gate PASS; axioms propext/Classical.choice/Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD026558CEE0e60137D5873868df8f0bdA1D3F2b4",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "PR author: ridhitaakhtee-collab. Own work: Lean formalization of reciprocal-word cap sharpness and extremal classification over pinned ArkLib."
+  },
+  "limitations": "Finite fields, k<|F| only; attainment is for some pole value a=P(0) (not every prescribed a), exact distance |F|-k-1 at that a. No MCA error computation."
+}
