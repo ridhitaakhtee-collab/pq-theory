@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact batch Merkle selector frontier - proof exists iff a leaf is selected, claimed tuple pins exactly the selected leaves (formal)",
+  "claim": "Exact selector frontier for pinned VCVio batch Merkle openings (Summit T1 multi-extractability packaged batch opening): for every skeleton s, selector sel : LeafData Bool s and leaf assignments leaves, leaves' over a nonempty digest type, (1) a pruned batch proof InductiveMerkleTree.BatchProof exists for sel if and only if sel.anySelected = true, i.e. the selector selects at least one leaf, so the empty selector admits no batch proof; and (2) the claimed selected-values tuples agree, selectedValues leaves sel = selectedValues leaves' sel, if and only if leaves and leaves' agree at every selected leaf position idx with sel.get idx = true. Unselected leaves are therefore invisible to the batch opening and every selected leaf is pinned by the claimed tuple. No extra hypotheses beyond Nonempty digest type (needed to supply pruned subtree roots).",
+  "novelty": "Dedup 2026-12-24 fresh: GitHub PR search in pq-theory for selectedValues, SelectedValues, generateBatchProof, anySelected, the slug and the theorem name all 0 hits (batch-opening hits are the open #3140 query-count frontier and unrelated RS/QROM batching); pnp bricks (777 indexed pq-theory bricks) symbol search for BatchProof, anySelected and selectedValues 0 matches; research-branch submission slugs (780) contain no selector slug and no batch-selector slug (batch slugs are RS/QROM batching and sparse-batch-opening, a different object). Upstream Batch/Defs.lean proves only the forward inhabitation direction (BatchProof.anySelected_of_batchProof) and honest completeness/uniqueness elsewhere, but no converse inhabitation iff and no exact fiber characterization of selectedValues.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Inductive/Batch/Defs.lean",
+      "relationship": "Pinned upstream BatchProof/SelectedValues/selectedValues/generateBatchProof definitions anchored in the root statement (file blob identical to locally compiled copy); upstream proves BatchProof.anySelected_of_batchProof and exists_get_eq_true only, not the inhabitation converse or the selectedValues fiber iff proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3140",
+      "relationship": "Open exact batch-opening query-count frontier over BatchProof.queryCount (k selected leaves cost at least k-1 queries, equality iff full selection); query accounting, not selector inhabitation or the claimed-tuple fiber."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3452",
+      "relationship": "Own salted Merkle checkOn acceptance frontier; different function (SaltedMerkle.checkOn against a partial table) and different question (verifier acceptance, not batch selector representation exactness)."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS strong unforgeability: exact batch Merkle selector / packaged multi-opening frontier",
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Dedup 2026-12-24 against pq-theory PR search (selectedValues/SelectedValues/generateBatchProof/anySelected/slug/theorem name 0 hits), pnp bricks (777 indexed, BatchProof/anySelected/selectedValues 0 matches) and research-branch submission slugs (780, no selector slug). Wave2 policy library VCVio@27feb655; pinned Batch/Defs.lean blob 4ffc26c1 identical to locally compiled copy.",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Inductive/Batch/Defs.lean",
+        "title": "VCVio Inductive Merkle Batch Defs (pinned 27feb655): BatchProof, SelectedValues, selectedValues",
+        "authors": [
+          "Verified-zkEVM/VCVio contributors"
+        ],
+        "relationship": "Pinned upstream definitions anchored in the root statement.",
+        "priority_evidence": "Upstream Batch/Defs.lean proves anySelected_of_batchProof and exists_get_eq_true only; no inhabitation iff or selectedValues fiber iff stated."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-batch-selector-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-batch-selector-exact-frontier.json --lean. Locally: lean 4.36 --trust=0 exit0, axioms [propext, Classical.choice], precheck PASS."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2E7A105ECFF46912E9f2eDB947c0d16fDe86C54F",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the Wave2 T1 batch Merkle selector target after dedup; derived the exact selector frontier (batch proof inhabitation iff a leaf is selected, claimed tuple fiber iff agreement at exactly the selected positions); proved in Lean 4.36 with clean axioms."
+  },
+  "limitations": "Exact specification of the batch-opening selector representation; no binding, extraction, hiding or concrete leanXMSS security claim is made. Inhabitation direction needs a nonempty digest type to supply pruned subtree roots."
+}
