@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "ArkLib equal-radii CA error exact frontier: min(l(t+1),q)/q for every linear code",
+  "claim": "For every linear code C over a finite field F with q elements, every curve degree l and every radius delta with t = floor(delta * n) in the unique-decoding regime (l + 2) * t < dist C and 2 * t + 2 <= dist C, the equal-radii correlated-agreement error caError (univariatePowersGenerator F l) C delta delta of the pinned ArkLib stack is exactly min (l * (t + 1)) q / q. The seed cap behind the value is sharp in the strongest form: a family of l + 1 words without joint agreement at radius delta has at most min (l * (t + 1)) q close seeds, the cap is attained, and every prescribed seed set Z0 with |Z0| <= l * (t + 1) is exactly the close-seed set of some family without joint agreement. Saturation error = 1 holds if and only if q <= l * (t + 1), with a non-joint family close at every seed in the saturation regime and every non-joint family missing a seed below it; error = 0 if and only if l = 0, at t = 0 the value is min l q / q, and the affine-line specialization is epsCa' C delta = min (t + 1) q / q, nonzero, and epsCa' equal to the degree-one curve error. Joint agreement forces every seed combination close with close-seed probability one, while the close-seed probability of any non-joint family is at most the frontier value and the frontier value is attained as such a probability.",
+  "novelty": "The exact correlated-agreement values already credited or open on this track all carry proximity loss: credited #2722 gives the exact value floor(l(t+1)/(t+1-e))/q for e < t and open #3158 the affine-space analogue, and both state in their limitations that equal radii e = t are excluded. Equal radii is the standard no-loss quantity epsCa' that downstream soundness bounds actually quote, and its value is not obtained from the loss formulas by substitution, since the denominator t + 1 - e vanishes exactly there. What is new here is the exact equal-radii frontier min(l(t+1), q)/q for every linear code in the unique-decoding regime, including the saturation regime error = 1 iff q <= l(t+1), the l = 0 vanishing, attainment of the seed cap, and exact realization of every prescribed close-seed set up to the cap by a root-partition witness. Together with #2722 this prices exactly what proximity loss buys: the loss value drops from min(l(t+1),q)/q at e = t to floor(l(t+1)/(t+1-e))/q for e < t.",
+  "prior_art": [
+    {
+      "reference": "pq-theory #2722 (credited): exact CA error with proximity loss e < t, lines and curves, every linear code",
+      "relationship": "Strongest precedent: exact value floor(l(t+1)/(t+1-e))/q in the same unique-decoding regime, with limitations explicitly excluding equal radii e = t. The present result is the excluded equal-radii value min(l(t+1),q)/q, its saturation iff, and prescribed-seed-set realization; it is not a substitution instance of the loss formula."
+    },
+    {
+      "reference": "pq-theory #3158 (open): affine-space exact CA value with proximity loss, equal radii excluded",
+      "relationship": "Affine-space analogue of #2722 for e < t, again with equal radii excluded in limitations. Different generator family and again no equal-radii value; disclosed because its limitations mark the same gap filled here for curves and lines."
+    },
+    {
+      "reference": "pq-theory #35 (credited): Reed-Solomon curve exceptional seed sets realizable iff |Z| <= d(t+1)",
+      "relationship": "Seed-set realization for Reed-Solomon codes with cap d(t+1) in the degree parameter of that piece. It does not state a caError or epsCa' value, is RS-specific rather than for every linear code, and its cap is not the equal-radii cap l(t+1) with saturation at q."
+    },
+    {
+      "reference": "pq-theory #2874 (credited): codimension-one code curve MCA error min(l,q)/q at all radii",
+      "relationship": "Exact mutual correlated agreement error for one code shape (codimension one) and the MCA quantity, not caError/epsCa'. The present frontier is for every linear code, is the CA quantity, and has the radius-dependent cap l(t+1) with saturation iff q <= l(t+1)."
+    },
+    {
+      "reference": "ArkLib ArkLib.Data.CodingTheory.ProximityGap.Errors (pinned stack)",
+      "relationship": "Defines caError, epsCa, epsCa', the univariate powers generator identification with the affine line generator at degree one, and the probability-to-caError lower-bound lemma used here. It proves monotonicity and probability conversions only; no exact equal-radii value, seed cap, or realization is stated there."
+    },
+    {
+      "reference": "ArkLib proximity-gap capacity bounds (BCIKS20 / CapacityBounds, pinned stack)",
+      "relationship": "Upper bounds for correlated agreement in the Johnson and capacity regimes. Those bounds are not exact values, do not cover the unique-decoding equal-radii frontier min(l(t+1),q)/q, and give no attainment or prescribed-seed-set realization."
+    }
+  ],
+  "research_direction": "T5 proximity gaps: exact equal-radii correlated-agreement error frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Formulated by mining the limitations of the exact-value pieces on this track: credited #2722 and open #3158 both exclude equal radii e = t, where their loss denominator vanishes. The value min(l(t+1),q)/q was derived by a Lagrange forcing-curve mismatch count (a non-joint family has at least t + 1 mismatch coordinates, each close seed agrees on all but at most t of them, each mismatch coordinate admits at most l such seeds) and matched by a root-partition witness on t + 1 coordinates realizing any prescribed seed set up to the cap. Screened live pq-theory search including closed PRs for epsCa equal radii, caError proximity loss equal, equal radius correlated agreement exact error, caError equal radii floor and epsCa' exact unique decoding: no matching PR; nearest work is #2722, #3158, #35 and #2874, named and distinguished in prior_art. No external proof was used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-equal-radii-ca-error-exact-frontier.json",
+    "reproduce": "Check EqCA.equal_radius_ca_frontier from the version 2 artifact imports under the pinned Lean 4.36.0 policy; the root statement uses only upstream ArkLib and Mathlib names. Local check used Lean 4.36.0 against the pinned stack."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original theorem statement and proof: exact equal-radii curve and line CA error frontier min(l(t+1),q)/q for every linear code in the unique-decoding regime, seed cap by Lagrange forcing-curve mismatch counting, root-partition witness realizing every prescribed close-seed set up to the cap, saturation and vanishing iffs, joint-agreement all-seeds closure, and the affine-line identification."
+  },
+  "limitations": "The frontier is proved in the unique-decoding regime (l + 2) * t < dist C with 2 * t + 2 <= dist C, the regime where the proximity-loss exact values of #2722 also live; it does not determine the equal-radii error in the Johnson or capacity regime beyond unique decoding, where only upper bounds are known, nor for nonlinear codes, nor for generators other than univariate powers curves and the affine line. Inside the regime the value depends on the code only through its distance hypothesis, so no finer code structure is priced."
+}
