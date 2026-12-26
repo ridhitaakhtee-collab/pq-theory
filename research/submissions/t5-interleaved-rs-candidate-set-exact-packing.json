@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: interleaved RS candidate-set exact packing decomposition - sup = Lambda * q^(kappa*(K-n)) for all K (formal)",
+  "claim": "For an interleaved Reed-Solomon code over a finite field F with domain size n, interleaving width kappa, degree bound K and agreement threshold a, the anchored candidate set candidateSet domain received K a has exact cardinality, for every received array and every K: its encard equals the encard of the close codewords of the interleaved code at relative radius 1-a/n, multiplied by |F|^(kappa*(K-n)) (natural subtraction). Hence the supremum over all received arrays of the candidate-set encard equals Lambda of the interleaved code at radius 1-a/n multiplied by the same factor. The factor is 1 exactly in the regime K<=n covered by the pinned bound, and for K>n it is the exact inflation caused by kernel tuples vanishing on the whole domain, so the candidate set can exceed Lambda by precisely that factor and no more.",
+  "novelty": "First exact decomposition of the anchored candidate-set cardinality. Pinned ArkLib gives only encard_candidateSet_le_Lambda under the hypothesis K<=n, a one-sided bound with no pointwise identity and no statement for K>n. Here the candidate set is shown to pack exactly as close codewords times the q^(kappa*(K-n)) kernel tuples (nodal-polynomial divisibility), giving a pointwise identity for all K and the exact supremum Lambda*q^(kappa*(K-n)); this couples the list-size quantity Lambda, the agreement radius 1-a/n, the interleaving width and the degree excess K-n in one frontier formula.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/Data/CodingTheory/ReedSolomon/Interleaved/AnchoredAgreement.lean (candidateSet:77, encard_candidateSet_le_Lambda:127)",
+      "relationship": "Pinned definition and one-sided bound requiring K<=n; no pointwise identity, no K>n regime, no exact supremum. This result removes the K<=n hypothesis and replaces the inequality by an exact packing decomposition."
+    },
+    {
+      "reference": "pq-theory PR #3887 (open, anchor-separation frontier for candidate sets)",
+      "relationship": "Different quantity: anchor-separation failure probability for candidate tuples, not candidate-set cardinality or its Lambda decomposition."
+    },
+    {
+      "reference": "pq-theory PR #2785 (closed, domain evaluation separates candidate tuples iff K<=n)",
+      "relationship": "Injectivity frontier for evaluation on the domain; it does not count candidate tuples, close codewords, or the Lambda supremum. The kernel factor here quantifies exactly the non-injectivity for K>n."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity gaps / interleaved list decoding: exact candidate-set packing decomposition coupling Lambda, agreement radius and degree excess.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Screened T1/T5 families against credited slugs, bricks, and open+merged+closed PR search on 2026-12-26; pinned candidateSet bound required K<=n and was one-sided, leaving the exact all-K decomposition open."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-interleaved-rs-candidate-set-exact-packing.json",
+    "reproduce": "Assemble imports + source, run lean --trust=0 (exit 0); #print axioms gives propext, Classical.choice, Quot.sound only. Trivial probe 0/2 parts closed by basic tactics."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x65A5E519E0Dbd5de07B5Da6298696870A95a79C6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Candidate construction and formal proof."
+  },
+  "limitations": "The identity is in ENat encard form; when Lambda is infinite the supremum formula still holds as an ENat identity. The factor uses natural subtraction K-n, so it is 1 for K<=n and q^(kappa*(K-n)) for K>n."
+}
