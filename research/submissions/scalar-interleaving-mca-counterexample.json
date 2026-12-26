@@ -1,0 +1,83 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: interleaving strictly increases the MCA error of a scalar-alphabet linear code: q = 31, three erasures, 32 projective seeds, 31/32 vs 1",
+  "claim": "Theorem ScalarGain31.result (Lean 4.36.0, pinned ArkLib@08dd9464, no dependencies; axioms propext, Classical.choice, Quot.sound). The statement uses only pinned declarations: CoreDefinitions.mcaError, CoreDefinitions.Generator, LinearCode and Code.ModuleCode.moduleInterleavedCode. Over F = ZMod 31 there are a linear code C ⊆ F^96 (index type Fin 32 × Fin 3, scalar alphabet A = F) and a two-coefficient generator G : Fin 32 → F² whose 32 seeds are pairwise independent (G x 0 · G y 1 ≠ G x 1 · G y 0 for x ≠ y; concretely the projective line (1, x), x < 31, and (0, 1), with no zero seed) such that for every radius 1/32 ≤ δ < 1/24 (agreement sets of size at least 93 of 96, i.e. up to three erasures): mcaError G C δ = 31/32 and mcaError G (C^⋈2) δ = 1, where C^⋈2 is ArkLib's two-row interleaving moduleInterleavedCode F F (Fin 2) _ C. So for scalar alphabets the optimal MCA error of an interleaved code can strictly exceed that of the code: interleaving does not preserve mcaError. C is the kernel of an explicit syndrome map into F^3 ⊕ F^32: coordinate (g, r) maps to (π_{g,r}, e_g), with π_{g,0} = 0 and π_{g,1}, π_{g,2} a basis of the tangent at seed g of the conic {(1, t, t²)} in PG(2, 31). The lower bound 31/32 is a one-row family bad at the 31 seeds other than (1, 0). The upper bound is a hand proof (no plane enumeration): distinct minimal witnesses per seed, at most three blocks with private coordinates, support counting in each case (27, 27, at most 28 < 31), and for the last case the conic geometry (an internal point lies on no tangent; a tangent keeps its contact point off its own block's D-vectors). The finite facts are kernel decide checks on residues: mainly at most 7 of the 96 D-vectors lie on a line, every non-tangent line has an internal point, and no D-vector of block g is the contact point of g, plus a non-square table and per-block table identities. The code has minimum distance 5 (a full block plus a pair of another block whose D-vector lies on that block's tangent). Three erasures are therefore beyond unique decoding, as credited #3058 requires: with t = 3 < q it forces equal errors for every code of distance greater than 6.",
+  "novelty": "Gives the first scalar-alphabet linear code whose optimal MCA error strictly increases under interleaving. Several credited records name this as open. #2535 (module alphabet F^3, odd q) lists 'scalar-alphabet linear codes (A = F)' among the cases that stay open. Its searches over scalar codes with q <= 7 found no gain. #3053 (kimpers) shows that with three erasures one fixed scalar family defeats every linear row functional. Its PR description says: 'It leaves open whether another family achieves the same optimal probability.' Its limitations add: 'The base code may attain the same mcaError using another family.' #3046, #3042 and #3058 carry the same caveat: failure of linear transfer does not imply a gap in the optimized mcaError. Here the gap is real for one explicit scalar code at q = 31. No family over C reaches the interleaved value, because mcaError G C delta = 31/32 and mcaError G (C^⋈2) delta = 1. This settles the existence question for scalar codes. It does not decide whether #3053's own codes have a gap. #2853 and #3046 prove equality for scalar codes at one erasure. #2535 and #2807 obtain their strict gains only with module alphabets. The value 31/32 also shows that ArkLib's mcaError_moduleInterleavedCode_le_fieldWeighted (Jo26 Thm 4.2, factor (q+1)/q at two rows) is attained by a scalar code. So the hypothesis |S| <= |F| of mcaError_moduleInterleavedCode_eq_of_card_le cannot be dropped even for scalar codes at q = 31. #3028's equality range b < q likewise does not extend to b = q for scalar codes at q = 31. Consumer: an mcaError transfer from scalar to interleaved codes that holds for every scalar code with |S| > |F| at three erasures must lose a factor. The Jo26 factor is optimal there (q = 31, two rows), even when restricted to scalar codes. New proof: the tangent lines of the conic in PG(2, q) route all 32 seeds for a two-row family. A counting and conic argument shows that no one-row family covers more than 31 seeds.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3053 (merged, kimpers): the scalar MCA seed threshold is sharp at three erasures",
+      "relationship": "Closest prior work. Scalar codes, three erasures, two rows: a fixed family defeats every linear row functional. Its open question (whether another family achieves the same optimal probability) is answered here for one explicit scalar code at q = 31, not for #3053's own construction. The block-per-projective-point layout follows #3053's idea."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2535 (merged, misaka-eth): row-wise interleaving strictly increases MCA error once |S| > |F|, odd q, module alphabet",
+      "relationship": "Source of the 32-point projective generator (no zero seed) and of the projected-membership lemma mem_proj_iff, reproduced here with credit. Its gain q/(q+1) vs 1 uses the module alphabet F^3 and lists scalar-alphabet codes as open. Here the same values occur with A = F at q = 31."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2807 (merged): strict interleaving gain over every field with q ≠ 2, 4, module alphabet (even q ≥ 8)",
+      "relationship": "Module-alphabet strict gain for even q. This record works with a scalar alphabet at the odd prime q = 31. Its conic-tangent argument does not carry over to characteristic 2, where all tangents of a conic meet in the nucleus."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2853 (merged): interleaving never increases the MCA error of scalar-alphabet linear codes at one error",
+      "relationship": "Equality for scalar codes at one erasure. At three erasures the equality fails, so for scalar codes the radius restriction of #2853 cannot be extended to three erasures. Optimal mcaError at two erasures remains open."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3046 (merged, kimpers): single-row MCA transfer and pair sufficiency below two errors",
+      "relationship": "Gives mcaError equality for scalar codes when n·delta < 2, for any generator arity. Its limitation says that a universal row choice 'says nothing about an unrelated family attaining the same optimum'. Here, at three erasures, no family attains it."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3058 (merged, kimpers): exact linear MCA transfer within unique decoding distance",
+      "relationship": "For t < q and minimum distance greater than 2t it forces equal mcaError. The code here has distance 5 <= 6 = 2t, so the result is consistent with it and shows that the distance condition is needed for scalar codes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3028 (merged, kimpers): sharpened MCA interleaving bounds for finite seed budgets",
+      "relationship": "Its exact interleaving equality holds whenever b < q. Here b = q = 31 and its integer bound (31 + 1)/32 = 1 is attained by a scalar code, so its range is sharp at q = 31."
+    },
+    {
+      "reference": "ArkLib@08dd9464 mcaError_moduleInterleavedCode_le_fieldWeighted (Jo26, Theorem 4.2), ArkLib/Data/CodingTheory/ProximityGenerator/Interleaving.lean",
+      "relationship": "Upper bound for interleaved MCA error by the scalar one times (q+1)/q at two rows. It gives 1 ≤ (32/31)·mcaError G C δ, so the value 31/32 proved here attains Jo26's factor with a scalar code. Not used in the proof."
+    }
+  ],
+  "research_direction": "Summit T5: interleaving versus optimal MCA error for scalar-alphabet linear codes",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3053",
+        "title": "feat(theory): prove the scalar MCA seed threshold is sharp at three erasures",
+        "authors": [
+          "kimpers"
+        ],
+        "relationship": "Open question answered here at q = 31; block-per-projective-point idea.",
+        "priority_evidence": "Merged pq-theory record mca-scalar-obstruction (#3053), read 2026-12-26."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2535",
+        "title": "T5: row-wise interleaving strictly increases MCA error once |S| > |F|",
+        "authors": [
+          "misaka-eth"
+        ],
+        "relationship": "Projective generator and the projected-membership lemma reproduced here.",
+        "priority_evidence": "Merged pq-theory record (#2535), read 2026-12-26."
+      }
+    ],
+    "discovery_basis": "Found 2026-12-26 while scouting the open question of #3053. Tangent lines of the conic in PG(2, q) give every seed a witness for a two-row family, and a C program checked the q = 31 instance (all 32 seeds bad for the interleaved family; at most 31 bad seeds over all 955,266 planes with at most one active block). The upper bound was then proved by hand with the conic geometry and formalized on ArkLib's mcaError."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/scalar-interleaving-mca-counterexample.json",
+    "reproduce": "Run pnp check research/submissions/scalar-interleaving-mca-counterexample.json --lean (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@f6831fe2; imports ArkLib.Data.CodingTheory.ProximityGenerator.Interleaving, Mathlib.Algebra.Field.ZMod; no dependencies). Axioms propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Found the tangent-line construction and the q = 31 instance, proved the upper bound 31/32 by hand (witness injectivity, active-block counting, the conic argument for no active block) and formalized everything on ArkLib's mcaError, with the finite facts as residue decide checks. mem_proj_iff is reproduced from #2535 with credit."
+  },
+  "limitations": "Only q = 31, one explicit code of length 96 (minimum distance 5), two rows and the radius band 1/32 <= delta < 1/24 (exactly three erasures) are formalized. The 32 seeds are the projective line, so |S| = q + 1. The counting steps need q > 28, and the line-incidence fact (at most 7 of the 3(q+1) D-vectors on a line) was checked only at q = 31. The construction may extend to other large odd q, but no other field size is claimed or checked. #2535's searches at q <= 7 found no scalar gain. The argument does not carry over to characteristic 2. Two erasures, larger radii, more rows, even q, small q and the shortest length remain open for the optimal scalar mcaError. The finite facts are kernel decide checks over PG(2, 31), not general lemmas. The code is not a Reed-Solomon code."
+}
